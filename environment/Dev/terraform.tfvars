@@ -5,12 +5,12 @@
 
 rgs = {
   rg1 = {
-    rg_name    = "jd-devrg001"
+    rg_name    = "ps-devrg"
     location   = "Japan East"
     managed_by = null
     tags = {
       environment = "dev"
-      owner       = "jd"
+      owner       = "ps"
       project     = "todo_app"
       costcenter  = "IT-001"
     }
@@ -23,9 +23,9 @@ rgs = {
 
 stg_details = {
   stg1 = {
-    stg_name                 = "devstgjd001"
+    stg_name                 = "ps-devstg"
     location                 = "Japan East"
-    rg_name                  = "jd-devrg001"
+    rg_name                  = "ps-devrg"
     account_replication_type = "LRS"
     account_tier             = "Standard"
     access_tier              = "Cool"
@@ -33,7 +33,7 @@ stg_details = {
     is_hns_enabled           = "true"
     tags = {
       environment = "dev"
-      owner       = "jd"
+      owner       = "ps"
       project     = "todo_app"
       costcenter  = "IT-001"
     }
@@ -47,13 +47,13 @@ stg_details = {
 
 networks = {
   vnet1 = {
-    vnet_name     = "devvnet002"
+    vnet_name     = "ps-dev-vnet"
     location      = "Japan East"
-    rg_name       = "jd-devrg001"
+    rg_name       = "ps-devrg"
     address_space = ["10.0.0.0/24"]
     tags = {
       environment = "dev"
-      owner       = "jd"
+      owner       = "ps"
       project     = "todo_app"
       costcenter  = "IT-001"
     }
@@ -80,7 +80,7 @@ nsgs = {
   web-nsg = {
     nsg_name = "web-nsg"
     location = "Japan East"
-    rg_name  = "jd-devrg001"
+    rg_name  = "ps-devrg"
     security_rules = [
       {
         rule_name                  = "Allow-HTTP"
@@ -110,7 +110,7 @@ nsgs = {
   app-nsg = {
     nsg_name = "app-nsg"
     location = "Japan East"
-    rg_name  = "jd-devrg001"
+    rg_name  = "ps-devrg"
     security_rules = [
       {
         rule_name                  = "Allow-App-Port"
@@ -134,29 +134,29 @@ nsgs = {
 
 pip_details = {
   pip1 = {
-    pip_name             = "fe-devjdpip001"
-    rg_name              = "jd-devrg001"
+    pip_name             = "fe-ps-devpip"
+    rg_name              = "ps-devrg"
     location             = "Japan East"
     allocation_method    = "Static"
     ddos_protection_mode = "Enabled"
     sku                  = "Standard"
     tags = {
       environment = "dev"
-      owner       = "jd"
+      owner       = "ps"
       project     = "todo_app"
       costcenter  = "IT-001"
     }
   }
   # pip2 = {
-  #   pip_name             = "be-devjdpip001"
-  #   rg_name              = "jd-devrg001"
+  #   pip_name             = "be-ps-devpip"
+  #   rg_name              = "ps-devrg"
   #   location             = "Japan East"
   #   allocation_method    = "Static"
   #   ddos_protection_mode = "Enabled"
   #   sku                  = "Standard"
   #   tags = {
   #     environment = "dev"
-  #     owner       = "jd"
+  #     owner       = "ps"
   #     project     = "todo_app"
   #     costcenter  = "IT-001"
   #   }
@@ -172,11 +172,11 @@ vms = {
   vm1 = {
     nic_name         = "front-nic"
     location         = "Japan East"
-    rg_name          = "jd-devrg001"
+    rg_name          = "ps-devrg"
     subnet_name      = "frontend-subnet"
-    pip_name         = "fe-devjdpip001"
-    vnet_name        = "devvnet002"
-    vm_name          = "frontendjdvm001"
+    pip_name         = "fe-ps-devpip"
+    vnet_name        = "ps-dev-vnet"
+    vm_name          = "fe-ps-devvm"
     size             = "Standard_F2"
     kv_name          = "devkv"
     admin_username   = "adminuser"
@@ -193,11 +193,11 @@ vms = {
   vm2 = {
     nic_name    = "back-nic"
     location    = "Japan East"
-    rg_name     = "jd-devrg001"
+    rg_name     = "ps-devrg"
     subnet_name = "backend-subnet"
-    # pip_name       = "be-devjdpip001"
-    vnet_name        = "devvnet002"
-    vm_name          = "backendjdvm001"
+    # pip_name       = "be-ps-devpip"
+    vnet_name        = "ps-dev-vnet"
+    vm_name          = "be-ps-devvm"
     kv_name          = "devkv"
     size             = "Standard_F2"
     admin_username   = "adminuser"
@@ -219,9 +219,9 @@ vms = {
 
 kv = {
   kv1 = {
-    kv_name  = "devjdkv"
+    kv_name  = "devpskv"
     location = "Japan East"
-    rg_name  = "jd-devrg001"
+    rg_name  = "ps-devrg"
   }
 }
 
@@ -232,8 +232,8 @@ kv = {
 
 kv_data = {
   keyvault-dt1 = {
-    kv_name = "devjdkv"
-    rg_name = "jd-devrg001"
+    kv_name = "devpskv"
+    rg_name = "ps-devrg"
   }
 }
 
@@ -242,7 +242,7 @@ kv_secret = {
     kv_secret_name  = "username"
     kv_secret_value = "adminuser"
   }
-  keyvault-dt1 = {
+  keyvault-dt2 = {
     kv_secret_name  = "password"
     kv_secret_value = "adminuser@123456"
   }
@@ -254,7 +254,7 @@ kv_secret = {
 sql_servers = {
   sqlserver1 = {
     sql_svr_name                 = "dev-sql-server001"
-    rg_name                      = "jd-devrg001"
+    rg_name                      = "ps-devrg"
     location                     = "Japan East"
     administrator_login          = "adminuser"
     administrator_login_password = "sqlPassword@123456"
@@ -274,13 +274,13 @@ sql_servers = {
 
 sql_databases = {
   sql-db1 = {
-    db_name      = "dev-jd-sql-db001"
+    db_name      = "dev-ps-sql-db001"
     sql_svr_name = "dev-sql-server001"
-    rg_name      = "jd-devrg001"
+    rg_name      = "ps-devrg001"
     # prevent_destroy = true
     tag = {
       environment = "dev"
-      owner       = "jd"
+      owner       = "ps"
       project     = "todo_app"
       costcenter  = "IT-001"
     }
@@ -293,8 +293,8 @@ sql_databases = {
 
 # kv_sec = {
 #   kv_sec = {
-#     kv_sec_name  = "devjd-secret"
-#     kv_sec_value = "jdSecret123456"
+#     kv_sec_name  = "devps-secret"
+#     kv_sec_value = "psSecret123456"
 #   }
 # }
 

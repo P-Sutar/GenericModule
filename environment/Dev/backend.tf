@@ -1,8 +1,8 @@
 terraform {
   backend "azurerm" {
-    resource_group_name  = "demojdrg"
-    storage_account_name = "demosajd"
-    container_name       = "democonjd"
+    resource_group_name  = "bknd-ps-rg"
+    storage_account_name = "bknd-ps-sa"
+    container_name       = "bknd-ps-con"
     key                  = "prod.terraform.tfstate"
   }
 }
